@@ -7,6 +7,7 @@ Release notes
 - support for Pandas 3 added
 - support for Python 3.14 added
 - support for Python 3.9 removed
+- added :func:`piso.from_frame` to build intervals from DataFrame columns, with optional grouping (#GH29)
 
 ADD UNRELEASED CHANGES ABOVE THIS LINE
 
