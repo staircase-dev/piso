@@ -8,6 +8,21 @@ from piso import intervalarray
 from piso._decorators import Appender
 
 
+@Appender(docstrings.from_frame_docstring, join="\n", indents=1)
+def from_frame(frame, start, end, group=None, index=False):
+    kind = pd.IntervalIndex if index else pd.arrays.IntervalArray
+    intervals = kind.from_arrays(frame[start], frame[end])
+    if group is None:
+        return intervals
+
+    groups = frame.groupby(frame[group], sort=False, observed=True)
+    keys = groups.size().index
+    positions = groups.indices
+    return pd.Series(
+        [intervals.take(positions[key]) for key in keys], index=keys, dtype=object
+    )
+
+
 @Appender(docstrings.lookup_docstring, join="\n", indents=1)
 def lookup(frame_or_series, x):
     if not isinstance(frame_or_series.index, pd.IntervalIndex):
