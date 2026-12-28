@@ -1,3 +1,34 @@
+from_frame_docstring = """
+Build right-closed intervals from two columns, optionally grouping them by a third.
+
+Parameters
+----------
+frame : pandas.DataFrame
+    Input data.
+start, end : str
+    Columns containing the left and right endpoints, respectively.
+group : str, optional
+    Grouping column. Groups appear in order of first occurrence; rows with
+    a missing group key and unused categories are omitted from the result.
+index : bool, default False
+    Return IntervalIndex objects instead of IntervalArray objects.
+
+Returns
+-------
+pandas.arrays.IntervalArray, pandas.IntervalIndex or pandas.Series
+    Without a group, the intervals in row order. With a group, a Series
+    indexed by group key, each value holding the intervals in that group.
+
+Examples
+--------
+>>> import pandas as pd
+>>> import piso
+>>> df = pd.DataFrame({"group": ["A", "B", "A"], "start": [1, 3, 5], "end": [2, 4, 6]})
+>>> piso.from_frame(df, "start", "end", "group")["A"].tolist()
+[Interval(1, 2, closed='right'), Interval(5, 6, closed='right')]
+"""
+
+
 lookup_docstring = """
 Given a :class:`pandas.DataFrame`, or :class:`pandas.Series`, indexed by a `pandas.IntervalIndex`,
 finds the intervals which contain each point in an array and returns the associated rows/elements.

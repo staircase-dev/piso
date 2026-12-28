@@ -23,6 +23,7 @@ Top level functions
    contains
    split
    bridge
+   from_frame
    lookup
    join
    adjacency_matrix

@@ -532,3 +532,53 @@ def test_lookup_exception_9():
     )
     with pytest.raises(ValueError):
         piso.join(df, df2)
+
+
+@pytest.mark.parametrize("index", [False, True])
+def test_from_frame_without_group(index):
+    frame = pd.DataFrame(
+        {
+            "start": pd.to_datetime(["2021-01-01", "2021-02-01"], utc=True),
+            "end": pd.to_datetime(["2021-01-09", "2021-02-07"], utc=True),
+        }
+    )
+    result = piso.from_frame(frame, "start", "end", index=index)
+    kind = pd.IntervalIndex if index else pd.arrays.IntervalArray
+    assert isinstance(result, kind)
+    assert result.equals(kind.from_arrays(frame.start, frame.end))
+
+
+@pytest.mark.parametrize("index", [False, True])
+def test_from_frame_groups_interleaved_rows(index):
+    frame = pd.DataFrame(
+        {
+            "owner": pd.Categorical(["B", "A", "B", None], categories=["C", "A", "B"]),
+            "start": [1, 3, 5, 7],
+            "end": [2, 4, 6, 8],
+        },
+        index=[10, 4, 10, 8],
+    )
+    result = piso.from_frame(frame, "start", "end", "owner", index=index)
+    kind = pd.IntervalIndex if index else pd.arrays.IntervalArray
+    assert isinstance(result, pd.Series)
+    assert result.index.name == "owner"
+    assert result.index.tolist() == ["B", "A"]
+    for key, pairs in [("B", [(1, 2), (5, 6)]), ("A", [(3, 4)])]:
+        assert isinstance(result.loc[key], kind)
+        assert result.loc[key].equals(kind.from_tuples(pairs))
+
+
+def test_from_frame_empty_grouped_and_ungrouped():
+    frame = pd.DataFrame({"group": [], "start": [], "end": []})
+    grouped = piso.from_frame(frame, "start", "end", "group")
+    assert isinstance(grouped, pd.Series) and grouped.empty
+    assert grouped.index.name == "group"
+    ungrouped = piso.from_frame(frame, "start", "end")
+    assert isinstance(ungrouped, pd.arrays.IntervalArray)
+    assert len(ungrouped) == 0
+
+
+def test_from_frame_rejects_reversed_endpoints():
+    frame = pd.DataFrame({"start": [3], "end": [2]})
+    with pytest.raises(ValueError):
+        piso.from_frame(frame, "start", "end")

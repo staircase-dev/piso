@@ -13,7 +13,7 @@ from piso.intervalarray import (
     symmetric_difference,
     union,
 )
-from piso.ndframe import join, lookup
+from piso.ndframe import from_frame, join, lookup
 
 
 def register_accessors():
