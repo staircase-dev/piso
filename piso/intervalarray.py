@@ -7,6 +7,7 @@ from piso._decorators import Appender
 from piso.util import (
     _boolean_stairs_to_interval_array,
     _interval_x_to_stairs,
+    _to_numpy,
     _validate_intervals,
 )
 
@@ -119,7 +120,9 @@ def isdisjoint(interval_array, *interval_arrays):
     elif len(interval_array) == 0:
         result = True
     else:
-        arr = np.stack([interval_array.left.values, interval_array.right.values])
+        arr = np.stack(
+            [_to_numpy(interval_array.left), _to_numpy(interval_array.right)]
+        )
         arr = arr[arr[:, 0].argsort()]
         if interval_array.closed == "both":
             result = np.all(arr[0, 1:] > arr[1, :-1])
@@ -222,9 +225,10 @@ def complement(interval_array, domain=None):
 def contains(interval_array, x, include_index=True, result="cartesian", how="any"):
     assert result in ("cartesian", "intervals", "points")
     assert how in ("any", "all")
-    starts = interval_array.left.values
-    ends = interval_array.right.values
-    x = pd.Series(x).values
+    starts = _to_numpy(interval_array.left)
+    ends = _to_numpy(interval_array.right)
+    x_index = pd.Index(pd.Series(x).array)
+    x = _to_numpy(x_index)
     right_compare = (
         np.less_equal if interval_array.closed in ("right", "both") else np.less
     )
@@ -238,16 +242,17 @@ def contains(interval_array, x, include_index=True, result="cartesian", how="any
         calc = logical_method.reduce(calc, axis=axis)
     if include_index:
         if result == "cartesian":
-            calc = pd.DataFrame(calc, index=interval_array, columns=x)
+            calc = pd.DataFrame(calc, index=interval_array, columns=x_index)
         else:
-            index = x if result == "points" else interval_array
+            index = x_index if result == "points" else interval_array
             calc = pd.Series(calc, index=index)
     return calc
 
 
 @Appender(docstrings.split_docstring, join="\n", indents=1)
 def split(interval_array, x):
-    x = pd.Series(sorted(set(x))).values  # converting to numpy array will not work
+    # converting to numpy array directly will not work
+    x = _to_numpy(pd.Index(pd.Series(sorted(set(x))).array))
     contained = contains(interval_array.set_closed("neither"), x, include_index=False)
 
     none = np.nan
@@ -256,19 +261,23 @@ def split(interval_array, x):
 
     breakpoints = np.concatenate(
         (
-            np.expand_dims(interval_array.left.values, 1),
+            np.expand_dims(_to_numpy(interval_array.left), 1),
             pd.DataFrame(np.broadcast_to(x, contained.shape))
             .where(contained, none)
             .values,
-            np.expand_dims(interval_array.right.values, 1),
+            np.expand_dims(_to_numpy(interval_array.right), 1),
         ),
         axis=1,
     )
     lefts = breakpoints[:, :-1]
     rights = breakpoints[:, 1:]
-    return interval_array.from_arrays(
-        lefts[~np.isnan(lefts)], rights[~np.isnan(rights)], closed=interval_array.closed
-    )
+    lefts = lefts[~np.isnan(lefts)]
+    rights = rights[~np.isnan(rights)]
+    tz = getattr(interval_array.left, "tz", None)
+    if tz is not None:
+        lefts = pd.DatetimeIndex(lefts).tz_localize("UTC").tz_convert(tz)
+        rights = pd.DatetimeIndex(rights).tz_localize("UTC").tz_convert(tz)
+    return interval_array.from_arrays(lefts, rights, closed=interval_array.closed)
 
 
 @Appender(docstrings.bridge_docstring, join="\n", indents=1)

@@ -6,6 +6,7 @@ import pandas as pd
 import piso.docstrings.ndframe as docstrings
 from piso import intervalarray
 from piso._decorators import Appender
+from piso.util import _get_indexer
 
 
 @Appender(docstrings.from_frame_docstring, join="\n", indents=1)
@@ -29,7 +30,7 @@ def lookup(frame_or_series, x):
         raise ValueError("DataFrame or Series must be indexed by an IntervalIndex")
     if not hasattr(x, "__len__"):
         x = np.array(x, ndmin=1)
-    indexer = frame_or_series.index.get_indexer(x)
+    indexer = _get_indexer(frame_or_series.index, x)
     result = frame_or_series.copy().iloc[indexer].set_axis(x)
     set_nan = indexer == -1
     if set_nan.any():
@@ -61,13 +62,11 @@ def _get_valid_closed(indexes):
 
 def _get_indexers(*dfs):
     closed = _get_valid_closed([df.index for df in dfs])
-    breaks = itertools.chain(
-        itertools.chain.from_iterable(df.index.left.values for df in dfs),
-        itertools.chain.from_iterable(df.index.right.values for df in dfs),
-    )
-    tiling_index = pd.IntervalIndex.from_breaks(sorted(set(breaks)))
+    endpoints = [df.index.left for df in dfs] + [df.index.right for df in dfs]
+    breaks = endpoints[0].append(endpoints[1:]).unique().sort_values()
+    tiling_index = pd.IntervalIndex.from_breaks(breaks)
     lookups = tiling_index.left if closed == "left" else tiling_index.right
-    indexers = [df.index.get_indexer(lookups) for df in dfs]
+    indexers = [_get_indexer(df.index, lookups) for df in dfs]
     return tiling_index, indexers
 
 

@@ -8,6 +8,10 @@ Release notes
 - support for Python 3.14 added
 - support for Python 3.9 removed
 - added :func:`piso.from_frame` to build intervals from DataFrame columns, with optional grouping (#GH29)
+- bugfix for :func:`piso.lookup` and :func:`piso.join` raising a ``ValueError``, with Pandas 2 and 3.0, for datetimes or timedeltas with different resolutions, e.g. an index in microseconds and values in nanoseconds
+- bugfix for :func:`piso.join` returning an empty result for timezone-aware data
+- bugfix for :func:`piso.split` and :func:`piso.contains` replacing timezone-aware timestamps in the result with timezone-naive UTC timestamps
+- removed Pandas4Warning deprecation warnings raised with Pandas 3.1 for timezone-aware data
 
 ADD UNRELEASED CHANGES ABOVE THIS LINE
 
