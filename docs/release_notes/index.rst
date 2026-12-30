@@ -13,6 +13,7 @@ Release notes
 - bugfix for :func:`piso.split` and :func:`piso.contains` replacing timezone-aware timestamps in the result with timezone-naive UTC timestamps
 - removed Pandas4Warning deprecation warnings raised with Pandas 3.1 for timezone-aware data
 - bugfix for :func:`piso.join` always returning a right-closed index, even when the inputs are left-closed (#GH73)
+- bugfix for :func:`piso.isdisjoint` returning False for disjoint intervals which are not sorted. This also allows an unsorted *domain* for :func:`piso.coverage` when *bins* is True (#GH72)
 
 ADD UNRELEASED CHANGES ABOVE THIS LINE
 

@@ -123,7 +123,8 @@ def isdisjoint(interval_array, *interval_arrays):
         arr = np.stack(
             [_to_numpy(interval_array.left), _to_numpy(interval_array.right)]
         )
-        arr = arr[arr[:, 0].argsort()]
+        # sort intervals by left endpoint, then right endpoint
+        arr = arr[:, np.lexsort((arr[1], arr[0]))]
         if interval_array.closed == "both":
             result = np.all(arr[0, 1:] > arr[1, :-1])
         else:
