@@ -1,85 +1,92 @@
-# Poetry pyproject.toml: https://python-poetry.org/docs/pyproject/
-
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
-[tool.poetry]
+[project]
 name = "piso"
 version = "1.3.0"
 description = "Pandas Interval Set Operations: methods for set operations, analytics, lookups and joins on pandas' Interval, IntervalArray and IntervalIndex"
 readme = "README.md"
-authors = ["Riley Clement <venaturum@gmail.com>"]
-maintainers = ["Riley Clement <venaturum@gmail.com>"]
+authors = [{ name = "Riley Clement", email = "venaturum@gmail.com" }]
+maintainers = [{ name = "Riley Clement", email = "venaturum@gmail.com" }]
 license = "MIT"
-repository = "https://github.com/staircase-dev/piso"
-homepage = "https://github.com/staircase-dev/piso"
-documentation = "https://piso.readthedocs.io"
-
-keywords=[
-    'piso',
-	'pandas',
-	'set',
-	'set operations',
-	'interval',
-	'IntervalArray',
-	'IntervalIndex',
-	'Data Analysis',
-	'Analysis',
-	'Data Structures',
+license-files = ["LICENSE"]
+keywords = [
+    "piso",
+    "pandas",
+    "set",
+    "set operations",
+    "interval",
+    "IntervalArray",
+    "IntervalIndex",
+    "Data Analysis",
+    "Analysis",
+    "Data Structures",
+]
+classifiers = [
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "staircase>=2.5.0,<3",
+    "matplotlib>=3.6.0,<4",
+    "pandas>=2,<3; python_version < '3.11'",
+    "pandas>=2,<4; python_version >= '3.11'",
+    "numpy>=1.21.2,<3",
 ]
 
-classifiers=[
-	'Operating System :: OS Independent',
-	'Intended Audience :: Science/Research',
-	'Programming Language :: Python :: 3.10',
-	'Programming Language :: Python :: 3.11',
-    'Programming Language :: Python :: 3.12',
-	'Programming Language :: Python :: 3.13',
-	'Programming Language :: Python :: 3.14',
-	'Topic :: Scientific/Engineering',
-]
-
-
-[tool.poetry.dependencies]
-python = "^3.10"
-staircase = "^2.5.0"
-matplotlib = "^3.6.0"
-
-
-[[tool.poetry.dependencies.pandas]]
-python = "3.10"
-version = ">=2,<3"
-
-[[tool.poetry.dependencies.pandas]]
-python = "^3.11"
-version = ">=2,<4"
-
-[[tool.poetry.dependencies.numpy]]
-python = "^3.10"
-version = ">=1.21.2,<3"
-
-
-[tool.poetry.group.dev.dependencies]
-ipykernel = "^6"
-pytest = "^8"
-pytest-cov = "*"
-sphinx = "*"
-nbsphinx = ">=0.8.5"
-sphinx-autobuild = "*"
-numpydoc = "*"
-notebook = ">= 6.0"
-isort = ">=5.8,<5.12"
-black = ">=22.10"
-flake8 = ">=5"
-pre-commit = ">=2.20"
-tox=">=3.15"
-
-[tool.poetry.extras]
-codecov = ["codecov"]
-
-[tool.poetry.urls]
+[project.urls]
+Homepage = "https://github.com/staircase-dev/piso"
+Repository = "https://github.com/staircase-dev/piso"
+Documentation = "https://piso.readthedocs.io"
 "Bug Tracker" = "https://github.com/staircase-dev/piso/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<9",
+    "pytest-cov",
+    "pre-commit>=2.20",
+    "tox>=4",
+    "tox-uv",
+]
+docs = [
+    "ipykernel",
+    "nbsphinx>=0.8.5",
+    "notebook>=6.0",
+    "numpydoc",
+    "pickleshare",
+    "pydata-sphinx-theme",
+    "Pygments",
+    "sphinx",
+    "sphinx-autobuild",
+    "sphinx-design",
+    "toml",
+]
+# Used by CI and "make test-pandas" to test each supported version of pandas.
+# Pandas 3 requires Python 3.11 or later.
+pandas2 = ["pandas>=2,<3"]
+pandas30 = ["pandas>=3.0,<3.1; python_version >= '3.11'"]
+pandas31 = ["pandas>=3.1,<3.2; python_version >= '3.11'"]
+
+[tool.uv]
+conflicts = [
+    [{ group = "pandas2" }, { group = "pandas30" }, { group = "pandas31" }],
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["piso"]
+
+# Without this, any file which git doesn't ignore would be included
+[tool.hatch.build.targets.sdist]
+include = ["/piso"]
 
 [tool.isort]
 # make it compatible with black
