@@ -64,7 +64,7 @@ def _get_indexers(*dfs):
     closed = _get_valid_closed([df.index for df in dfs])
     endpoints = [df.index.left for df in dfs] + [df.index.right for df in dfs]
     breaks = endpoints[0].append(endpoints[1:]).unique().sort_values()
-    tiling_index = pd.IntervalIndex.from_breaks(breaks)
+    tiling_index = pd.IntervalIndex.from_breaks(breaks, closed=closed)
     lookups = tiling_index.left if closed == "left" else tiling_index.right
     indexers = [_get_indexer(df.index, lookups) for df in dfs]
     return tiling_index, indexers

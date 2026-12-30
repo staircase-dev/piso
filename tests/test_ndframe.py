@@ -47,6 +47,7 @@ def map_to_dates(obj, date_type):
         return obj.from_arrays(
             [make_date(x, date_type) for x in obj.left],
             [make_date(x, date_type) for x in obj.right],
+            closed=obj.closed,
         )
     elif hasattr(obj, "__len__"):
         return [make_date(x, date_type) for x in obj]
@@ -122,7 +123,9 @@ def test_left_join_frame(closed, date_type):
     ndframe = make_ndframe(True, closed, date_type)
     ndframe2 = make_ndframe2(True, closed, date_type)
 
-    index = pd.IntervalIndex.from_tuples([(1, 2), (2, 3), (5, 6), (6, 7)])
+    index = pd.IntervalIndex.from_tuples(
+        [(1, 2), (2, 3), (5, 6), (6, 7)], closed=closed
+    )
     if date_type:
         index = map_to_dates(index, date_type)
 
@@ -151,7 +154,9 @@ def test_right_join_frame(closed, date_type):
     ndframe = make_ndframe(True, closed, date_type)
     ndframe2 = make_ndframe2(True, closed, date_type)
 
-    index = pd.IntervalIndex.from_tuples([(2, 3), (3, 4), (5, 6), (8, 9)])
+    index = pd.IntervalIndex.from_tuples(
+        [(2, 3), (3, 4), (5, 6), (8, 9)], closed=closed
+    )
     if date_type:
         index = map_to_dates(index, date_type)
 
@@ -180,7 +185,7 @@ def test_inner_join_frame(closed, date_type):
     ndframe = make_ndframe(True, closed, date_type)
     ndframe2 = make_ndframe2(True, closed, date_type)
 
-    index = pd.IntervalIndex.from_tuples([(2, 3), (5, 6)])
+    index = pd.IntervalIndex.from_tuples([(2, 3), (5, 6)], closed=closed)
     if date_type:
         index = map_to_dates(index, date_type)
 
@@ -210,7 +215,7 @@ def test_outer_join_frame(closed, date_type):
     ndframe2 = make_ndframe2(True, closed, date_type)
 
     index = pd.IntervalIndex.from_tuples(
-        [(1, 2), (2, 3), (3, 4), (5, 6), (6, 7), (8, 9)]
+        [(1, 2), (2, 3), (3, 4), (5, 6), (6, 7), (8, 9)], closed=closed
     )
     if date_type:
         index = map_to_dates(index, date_type)
@@ -243,7 +248,7 @@ def test_outer_join_frame(closed, date_type):
 def test_join_frame_lsuffix(closed, date_type, how):
     ndframe = make_ndframe(True, closed, date_type)
 
-    index = pd.IntervalIndex.from_tuples([(1, 3), (5, 7)])
+    index = pd.IntervalIndex.from_tuples([(1, 3), (5, 7)], closed=closed)
     if date_type:
         index = map_to_dates(index, date_type)
 
@@ -275,7 +280,7 @@ def test_join_frame_lsuffix(closed, date_type, how):
 def test_join_frame_rsuffix(closed, date_type, how):
     ndframe = make_ndframe(True, closed, date_type)
 
-    index = pd.IntervalIndex.from_tuples([(1, 3), (5, 7)])
+    index = pd.IntervalIndex.from_tuples([(1, 3), (5, 7)], closed=closed)
     if date_type:
         index = map_to_dates(index, date_type)
 
@@ -307,7 +312,9 @@ def test_left_join_series(closed, date_type):
     ndframe = make_ndframe(False, closed, date_type)
     ndframe2 = make_ndframe2(False, closed, date_type)
 
-    index = pd.IntervalIndex.from_tuples([(1, 2), (2, 3), (5, 6), (6, 7)])
+    index = pd.IntervalIndex.from_tuples(
+        [(1, 2), (2, 3), (5, 6), (6, 7)], closed=closed
+    )
     if date_type:
         index = map_to_dates(index, date_type)
 
@@ -334,7 +341,9 @@ def test_right_join_series(closed, date_type):
     ndframe = make_ndframe(False, closed, date_type)
     ndframe2 = make_ndframe2(False, closed, date_type)
 
-    index = pd.IntervalIndex.from_tuples([(2, 3), (3, 4), (5, 6), (8, 9)])
+    index = pd.IntervalIndex.from_tuples(
+        [(2, 3), (3, 4), (5, 6), (8, 9)], closed=closed
+    )
     if date_type:
         index = map_to_dates(index, date_type)
 
@@ -361,7 +370,7 @@ def test_inner_join_series(closed, date_type):
     ndframe = make_ndframe(False, closed, date_type)
     ndframe2 = make_ndframe2(False, closed, date_type)
 
-    index = pd.IntervalIndex.from_tuples([(2, 3), (5, 6)])
+    index = pd.IntervalIndex.from_tuples([(2, 3), (5, 6)], closed=closed)
     if date_type:
         index = map_to_dates(index, date_type)
 
@@ -389,7 +398,7 @@ def test_outer_join_series(closed, date_type):
     ndframe2 = make_ndframe2(False, closed, date_type)
 
     index = pd.IntervalIndex.from_tuples(
-        [(1, 2), (2, 3), (3, 4), (5, 6), (6, 7), (8, 9)]
+        [(1, 2), (2, 3), (3, 4), (5, 6), (6, 7), (8, 9)], closed=closed
     )
     if date_type:
         index = map_to_dates(index, date_type)
@@ -420,7 +429,7 @@ def test_outer_join_series(closed, date_type):
 def test_join_series_lsuffix(closed, date_type, how):
     ndframe = make_ndframe(False, closed, date_type)
 
-    index = pd.IntervalIndex.from_tuples([(1, 3), (5, 7)])
+    index = pd.IntervalIndex.from_tuples([(1, 3), (5, 7)], closed=closed)
     if date_type:
         index = map_to_dates(index, date_type)
 
@@ -450,7 +459,7 @@ def test_join_series_lsuffix(closed, date_type, how):
 def test_join_series_rsuffix(closed, date_type, how):
     ndframe = make_ndframe(False, closed, date_type)
 
-    index = pd.IntervalIndex.from_tuples([(1, 3), (5, 7)])
+    index = pd.IntervalIndex.from_tuples([(1, 3), (5, 7)], closed=closed)
     if date_type:
         index = map_to_dates(index, date_type)
 
@@ -582,3 +591,24 @@ def test_from_frame_rejects_reversed_endpoints():
     frame = pd.DataFrame({"start": [3], "end": [2]})
     with pytest.raises(ValueError):
         piso.from_frame(frame, "start", "end")
+
+
+@pytest.mark.parametrize(
+    "date_type",
+    ["timestamp", "numpy", "datetime", "timedelta", None],
+)
+@pytest.mark.parametrize(
+    "closed",
+    ["left", "right"],
+)
+@pytest.mark.parametrize(
+    "how",
+    ["left", "right", "inner", "outer"],
+)
+def test_join_preserves_closed(closed, date_type, how):
+    ndframe = make_ndframe(True, closed, date_type)
+    ndframe2 = make_ndframe2(True, closed, date_type)
+
+    result = piso.join(ndframe, ndframe2, how=how)
+
+    assert result.index.closed == closed
