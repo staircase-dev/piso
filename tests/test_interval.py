@@ -170,15 +170,17 @@ def test_intersection_of_overlapping_closed_right(intervals):
 
 @pytest.mark.parametrize(
     "intervals, expected",
-    zip(
-        make_overlapping_intervals_equal_endpoint("left"),
-        [
-            pd.Interval(0, 3, closed="left"),
-            pd.Interval(0, 3, closed="left"),
-            pd.Interval(2, 4, closed="left"),
-            pd.Interval(2, 4, closed="left"),
-            pd.Interval(0, 4, closed="left"),
-        ],
+    list(
+        zip(
+            make_overlapping_intervals_equal_endpoint("left"),
+            [
+                pd.Interval(0, 3, closed="left"),
+                pd.Interval(0, 3, closed="left"),
+                pd.Interval(2, 4, closed="left"),
+                pd.Interval(2, 4, closed="left"),
+                pd.Interval(0, 4, closed="left"),
+            ],
+        )
     ),
 )
 def test_intersection_of_overlapping_equal_endpoint_closed_left(intervals, expected):
@@ -188,15 +190,17 @@ def test_intersection_of_overlapping_equal_endpoint_closed_left(intervals, expec
 
 @pytest.mark.parametrize(
     "intervals, expected",
-    zip(
-        make_overlapping_intervals_equal_endpoint("right"),
-        [
-            pd.Interval(0, 3, closed="right"),
-            pd.Interval(0, 3, closed="right"),
-            pd.Interval(2, 4, closed="right"),
-            pd.Interval(2, 4, closed="right"),
-            pd.Interval(0, 4, closed="right"),
-        ],
+    list(
+        zip(
+            make_overlapping_intervals_equal_endpoint("right"),
+            [
+                pd.Interval(0, 3, closed="right"),
+                pd.Interval(0, 3, closed="right"),
+                pd.Interval(2, 4, closed="right"),
+                pd.Interval(2, 4, closed="right"),
+                pd.Interval(0, 4, closed="right"),
+            ],
+        )
     ),
 )
 def test_intersection_of_overlapping_equal_endpoint_closed_right(intervals, expected):
@@ -289,22 +293,27 @@ def test_intersection_closed_value_error(closed_values):
 
 @pytest.mark.parametrize(
     "intervals, expected",
-    zip(
-        make_overlapping_intervals("left") + make_overlapping_intervals("right"),
-        [
-            pd.arrays.IntervalArray([pd.Interval(0, 2, closed="left")]),
-            pd.arrays.IntervalArray([pd.Interval(3, 4, closed="left")]),
-            pd.arrays.IntervalArray(
-                [pd.Interval(0, 2, closed="left"), pd.Interval(3, 4, closed="left")]
-            ),
-            pd.arrays.IntervalArray([], closed="left"),
-            pd.arrays.IntervalArray([pd.Interval(0, 2, closed="right")]),
-            pd.arrays.IntervalArray([pd.Interval(3, 4, closed="right")]),
-            pd.arrays.IntervalArray(
-                [pd.Interval(0, 2, closed="right"), pd.Interval(3, 4, closed="right")]
-            ),
-            pd.arrays.IntervalArray([], closed="right"),
-        ],
+    list(
+        zip(
+            make_overlapping_intervals("left") + make_overlapping_intervals("right"),
+            [
+                pd.arrays.IntervalArray([pd.Interval(0, 2, closed="left")]),
+                pd.arrays.IntervalArray([pd.Interval(3, 4, closed="left")]),
+                pd.arrays.IntervalArray(
+                    [pd.Interval(0, 2, closed="left"), pd.Interval(3, 4, closed="left")]
+                ),
+                pd.arrays.IntervalArray([], closed="left"),
+                pd.arrays.IntervalArray([pd.Interval(0, 2, closed="right")]),
+                pd.arrays.IntervalArray([pd.Interval(3, 4, closed="right")]),
+                pd.arrays.IntervalArray(
+                    [
+                        pd.Interval(0, 2, closed="right"),
+                        pd.Interval(3, 4, closed="right"),
+                    ]
+                ),
+                pd.arrays.IntervalArray([], closed="right"),
+            ],
+        )
     ),
 )
 def test_difference_of_overlapping(intervals, expected):
@@ -317,21 +326,23 @@ def test_difference_of_overlapping(intervals, expected):
 
 @pytest.mark.parametrize(
     "intervals, expected",
-    zip(
-        make_overlapping_intervals_equal_endpoint("left")
-        + make_overlapping_intervals_equal_endpoint("right"),
-        [
-            pd.arrays.IntervalArray([], closed="left"),
-            pd.arrays.IntervalArray([pd.Interval(3, 4)], closed="left"),
-            pd.arrays.IntervalArray([pd.Interval(0, 2)], closed="left"),
-            pd.arrays.IntervalArray([], closed="left"),
-            pd.arrays.IntervalArray([], closed="left"),
-            pd.arrays.IntervalArray([], closed="right"),
-            pd.arrays.IntervalArray([pd.Interval(3, 4)], closed="right"),
-            pd.arrays.IntervalArray([pd.Interval(0, 2)], closed="right"),
-            pd.arrays.IntervalArray([], closed="right"),
-            pd.arrays.IntervalArray([], closed="right"),
-        ],
+    list(
+        zip(
+            make_overlapping_intervals_equal_endpoint("left")
+            + make_overlapping_intervals_equal_endpoint("right"),
+            [
+                pd.arrays.IntervalArray([], closed="left"),
+                pd.arrays.IntervalArray([pd.Interval(3, 4)], closed="left"),
+                pd.arrays.IntervalArray([pd.Interval(0, 2)], closed="left"),
+                pd.arrays.IntervalArray([], closed="left"),
+                pd.arrays.IntervalArray([], closed="left"),
+                pd.arrays.IntervalArray([], closed="right"),
+                pd.arrays.IntervalArray([pd.Interval(3, 4)], closed="right"),
+                pd.arrays.IntervalArray([pd.Interval(0, 2)], closed="right"),
+                pd.arrays.IntervalArray([], closed="right"),
+                pd.arrays.IntervalArray([], closed="right"),
+            ],
+        )
     ),
 )
 def test_difference_of_overlapping_equal_endpoint(intervals, expected):
@@ -344,29 +355,31 @@ def test_difference_of_overlapping_equal_endpoint(intervals, expected):
 
 @pytest.mark.parametrize(
     "intervals, single_interval",
-    zip(
-        make_all_overlapping_intervals("left")
-        + make_all_overlapping_intervals("right"),
-        [
-            True,
-            True,
-            False,
-            False,
-            False,
-            True,
-            True,
-            False,
-            False,
-            True,
-            True,
-            False,
-            False,
-            False,
-            True,
-            True,
-            False,
-            False,
-        ],
+    list(
+        zip(
+            make_all_overlapping_intervals("left")
+            + make_all_overlapping_intervals("right"),
+            [
+                True,
+                True,
+                False,
+                False,
+                False,
+                True,
+                True,
+                False,
+                False,
+                True,
+                True,
+                False,
+                False,
+                False,
+                True,
+                True,
+                False,
+                False,
+            ],
+        )
     ),
 )
 @pytest.mark.parametrize(
@@ -501,15 +514,17 @@ def test_symmetric_difference_of_overlapping_closed_right(intervals, squeeze):
 
 @pytest.mark.parametrize(
     "intervals, expected",
-    zip(
-        make_overlapping_intervals_equal_endpoint("left"),
-        [
-            pd.arrays.IntervalArray([pd.Interval(3, 4)], closed="left"),
-            pd.arrays.IntervalArray([pd.Interval(3, 4)], closed="left"),
-            pd.arrays.IntervalArray([pd.Interval(0, 2)], closed="left"),
-            pd.arrays.IntervalArray([pd.Interval(0, 2)], closed="left"),
-            pd.arrays.IntervalArray([], closed="left"),
-        ],
+    list(
+        zip(
+            make_overlapping_intervals_equal_endpoint("left"),
+            [
+                pd.arrays.IntervalArray([pd.Interval(3, 4)], closed="left"),
+                pd.arrays.IntervalArray([pd.Interval(3, 4)], closed="left"),
+                pd.arrays.IntervalArray([pd.Interval(0, 2)], closed="left"),
+                pd.arrays.IntervalArray([pd.Interval(0, 2)], closed="left"),
+                pd.arrays.IntervalArray([], closed="left"),
+            ],
+        )
     ),
 )
 def test_symmetric_difference_of_overlapping_equal_endpoint_closed_left(
@@ -524,15 +539,17 @@ def test_symmetric_difference_of_overlapping_equal_endpoint_closed_left(
 
 @pytest.mark.parametrize(
     "intervals, expected",
-    zip(
-        make_overlapping_intervals_equal_endpoint("right"),
-        [
-            pd.arrays.IntervalArray([pd.Interval(3, 4)], closed="right"),
-            pd.arrays.IntervalArray([pd.Interval(3, 4)], closed="right"),
-            pd.arrays.IntervalArray([pd.Interval(0, 2)], closed="right"),
-            pd.arrays.IntervalArray([pd.Interval(0, 2)], closed="right"),
-            pd.arrays.IntervalArray([], closed="right"),
-        ],
+    list(
+        zip(
+            make_overlapping_intervals_equal_endpoint("right"),
+            [
+                pd.arrays.IntervalArray([pd.Interval(3, 4)], closed="right"),
+                pd.arrays.IntervalArray([pd.Interval(3, 4)], closed="right"),
+                pd.arrays.IntervalArray([pd.Interval(0, 2)], closed="right"),
+                pd.arrays.IntervalArray([pd.Interval(0, 2)], closed="right"),
+                pd.arrays.IntervalArray([], closed="right"),
+            ],
+        )
     ),
 )
 def test_symmetric_difference_of_overlapping_equal_endpoint_closed_right(
