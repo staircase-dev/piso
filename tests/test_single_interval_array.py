@@ -509,6 +509,11 @@ def map_to_dates(obj, date_type):
         ([(1, 2), (3, 4), (5, 6)], True),
         ([(1, 3), (2, 4), (5, 6)], False),
         ([(1, 4), (2, 3), (5, 6)], False),
+        ([(5, 6), (1, 2)], True),
+        ([(2, 3), (3, 4), (1, 2)], True),
+        ([(5, 6), (2, 4), (1, 3)], False),
+        ([(2, 3), (5, 6), (1, 4)], False),
+        ([(1, 2), (1, 1)], True),
     ],
 )
 @pytest.mark.parametrize(
@@ -551,6 +556,10 @@ def test_isdisjoint_left_right_neither(
         ([(1, 2), (3, 4), (5, 6)], True),
         ([(1, 3), (2, 4), (5, 6)], False),
         ([(1, 4), (2, 3), (5, 6)], False),
+        ([(5, 6), (1, 2)], True),
+        ([(2, 3), (3, 4), (1, 2)], False),
+        ([(5, 6), (2, 4), (1, 3)], False),
+        ([(1, 2), (1, 1)], False),
     ],
 )
 @pytest.mark.parametrize(
@@ -634,11 +643,17 @@ def test_coverage(
     "how",
     ["fraction", "sum"],
 )
-def test_coverage_bins(interval_index, domain_interval_index, closed, method, how):
+@pytest.mark.parametrize(
+    "order",
+    [[0, 1, 2], [2, 1, 0], [1, 2, 0]],
+)
+def test_coverage_bins(
+    interval_index, domain_interval_index, closed, method, how, order
+):
     domain = pd.arrays.IntervalArray.from_tuples(
         [(0, 2), (3, 7), (8, 10)],
         closed=closed,
-    )
+    )[order]
     if domain_interval_index:
         domain = pd.IntervalIndex(domain)
     ia = make_ia1(interval_index, closed)
@@ -651,7 +666,7 @@ def test_coverage_bins(interval_index, domain_interval_index, closed, method, ho
         how=how,
     )
     values = [1, 0.75, 0.5] if how == "fraction" else [2.0, 3.0, 1.0]
-    expected = pd.Series(values, index=domain)
+    expected = pd.Series([values[i] for i in order], index=domain)
     pd.testing.assert_series_equal(result, expected)
 
 
