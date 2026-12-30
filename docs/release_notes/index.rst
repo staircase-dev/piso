@@ -10,6 +10,7 @@ Release notes
 - bugfix for :func:`piso.join` returning an empty result for timezone-aware data
 - bugfix for :func:`piso.split` and :func:`piso.contains` replacing timezone-aware timestamps in the result with timezone-naive UTC timestamps
 - bugfix for :func:`piso.isdisjoint` returning False for disjoint intervals which are not sorted. This also allows an unsorted *domain* for :func:`piso.coverage` when *bins* is True (#GH72)
+- bugfix for :func:`piso.lookup` raising a ``TypeError``, with Pandas 3, for boolean data when a point is outside of the intervals
 - removed Pandas4Warning deprecation warnings raised with Pandas 3.1 for timezone-aware data
 - support for Python 3.15 added
 - support for Python 3.10 removed

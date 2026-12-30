@@ -105,6 +105,30 @@ def test_lookup_series(x, closed, date_type, a_col):
     )
 
 
+@pytest.mark.parametrize("is_frame", [True, False])
+@pytest.mark.parametrize(
+    "x, expected",
+    [
+        ([2, 4], [True, np.nan]),
+        ([4], [np.nan]),
+        ([6, 2], [False, True]),
+    ],
+)
+def test_lookup_boolean(is_frame, x, expected):
+    ia = pd.IntervalIndex.from_tuples([(1, 3), (5, 7)])
+    ndframe = pd.Series([True, False], index=ia, name="A")
+    if is_frame:
+        ndframe = ndframe.to_frame()
+    result = piso.lookup(ndframe, x)
+    expected = pd.Series(expected, index=x, name="A")
+    if 4 in x:
+        expected = expected.astype(object)
+    if is_frame:
+        pd.testing.assert_frame_equal(result, expected.to_frame())
+    else:
+        pd.testing.assert_series_equal(result, expected)
+
+
 def test_lookup_exception():
     df = pd.DataFrame([1, 2, 3])
     with pytest.raises(ValueError):
