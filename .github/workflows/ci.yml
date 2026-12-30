@@ -59,4 +59,25 @@ jobs:
         token: ${{ secrets.CODECOV_TOKEN }}
         fail_ci_if_error: false
 
-      
+  # poetry.lock pins pandas 2, so this job installs piso with pip instead
+  pandas3:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.14']
+        pandas-version: ['3.0', '3.1']
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install . "pandas==${{ matrix.pandas-version }}.*" "pytest<9" pytest-cov
+        python -m pip list
+    - name: Test with pytest
+      run: python -m pytest ./tests
