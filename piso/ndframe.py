@@ -31,11 +31,9 @@ def lookup(frame_or_series, x):
     if not hasattr(x, "__len__"):
         x = np.array(x, ndmin=1)
     indexer = _get_indexer(frame_or_series.index, x)
-    result = frame_or_series.copy().iloc[indexer].set_axis(x)
-    set_nan = indexer == -1
-    if set_nan.any():
-        result.loc[set_nan] = np.nan
-    return result
+    # indexer is -1 for points outside of the intervals.  This is not in the RangeIndex,
+    # so reindex gives missing values, and changes the dtype if needed, eg for booleans.
+    return frame_or_series.reset_index(drop=True).reindex(indexer).set_axis(x)
 
 
 def _assert_has_disjoint_interval_index(frame_or_series):
