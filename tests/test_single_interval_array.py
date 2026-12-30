@@ -117,10 +117,9 @@ def assert_interval_array_equal(interval_array, expected, interval_index):
     interval_array = standardise_interval_array(interval_array)
     expected = standardise_interval_array(expected)
 
-    pd._testing.assert_interval_array_equal(
+    pd.testing.assert_extension_array_equal(
         interval_array,
         expected,
-        exact=False,
     )
 
 

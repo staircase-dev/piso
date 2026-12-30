@@ -109,10 +109,9 @@ def test_union_of_adjacent_return_type(closed, squeeze):
 def test_union_of_disjoint(closed, squeeze):
     intervals = make_disjoint_intervals(closed)
     result = piso_interval.union(*intervals, squeeze)
-    pd._testing.assert_interval_array_equal(
+    pd.testing.assert_extension_array_equal(
         result,
         pd.arrays.IntervalArray.from_tuples([(0, 2), (3, 5)], closed=closed),
-        exact=False,
     )
 
 
@@ -230,10 +229,9 @@ def test_intersection_of_overlapping_return_type(intervals, squeeze):
 def test_intersection_of_adjacent(closed, squeeze):
     intervals = make_adjacent_intervals(closed)
     result = piso_interval.intersection(*intervals, squeeze)
-    pd._testing.assert_interval_array_equal(
+    pd.testing.assert_extension_array_equal(
         result,
         pd.arrays.IntervalArray([], closed=closed),
-        exact=False,
     )
 
 
@@ -248,10 +246,9 @@ def test_intersection_of_adjacent(closed, squeeze):
 def test_intersection_of_disjoint(closed, squeeze):
     intervals = make_disjoint_intervals(closed)
     result = piso_interval.intersection(*intervals, squeeze)
-    pd._testing.assert_interval_array_equal(
+    pd.testing.assert_extension_array_equal(
         result,
         pd.arrays.IntervalArray([], closed=closed),
-        exact=False,
     )
 
 
@@ -312,10 +309,9 @@ def test_intersection_closed_value_error(closed_values):
 )
 def test_difference_of_overlapping(intervals, expected):
     result = piso_interval.difference(*intervals, squeeze=False)
-    pd._testing.assert_interval_array_equal(
+    pd.testing.assert_extension_array_equal(
         result,
         expected,
-        exact=False,
     )
 
 
@@ -340,10 +336,9 @@ def test_difference_of_overlapping(intervals, expected):
 )
 def test_difference_of_overlapping_equal_endpoint(intervals, expected):
     result = piso_interval.difference(*intervals, squeeze=False)
-    pd._testing.assert_interval_array_equal(
+    pd.testing.assert_extension_array_equal(
         result,
         expected,
-        exact=False,
     )
 
 
@@ -482,10 +477,9 @@ def test_difference_closed_value_error(closed_values):
 )
 def test_symmetric_difference_of_overlapping_closed_left(intervals, squeeze):
     result = piso_interval.symmetric_difference(*intervals, squeeze)
-    pd._testing.assert_interval_array_equal(
+    pd.testing.assert_extension_array_equal(
         result,
         pd.arrays.IntervalArray([pd.Interval(0, 2), pd.Interval(3, 4)], closed="left"),
-        exact=False,
     )
 
 
@@ -499,10 +493,9 @@ def test_symmetric_difference_of_overlapping_closed_left(intervals, squeeze):
 )
 def test_symmetric_difference_of_overlapping_closed_right(intervals, squeeze):
     result = piso_interval.symmetric_difference(*intervals, squeeze)
-    pd._testing.assert_interval_array_equal(
+    pd.testing.assert_extension_array_equal(
         result,
         pd.arrays.IntervalArray([pd.Interval(0, 2), pd.Interval(3, 4)], closed="right"),
-        exact=False,
     )
 
 
@@ -523,10 +516,9 @@ def test_symmetric_difference_of_overlapping_equal_endpoint_closed_left(
     intervals, expected
 ):
     result = piso_interval.symmetric_difference(*intervals, squeeze=False)
-    pd._testing.assert_interval_array_equal(
+    pd.testing.assert_extension_array_equal(
         result,
         expected,
-        exact=False,
     )
 
 
@@ -547,10 +539,9 @@ def test_symmetric_difference_of_overlapping_equal_endpoint_closed_right(
     intervals, expected
 ):
     result = piso_interval.symmetric_difference(*intervals, squeeze=False)
-    pd._testing.assert_interval_array_equal(
+    pd.testing.assert_extension_array_equal(
         result,
         expected,
-        exact=False,
     )
 
 
@@ -590,10 +581,9 @@ def test_symmetric_difference_of_adjacent_return_type(closed, squeeze):
 def test_symmetric_difference_of_disjoint(closed, squeeze):
     intervals = make_disjoint_intervals(closed)
     result = piso_interval.symmetric_difference(*intervals, squeeze)
-    pd._testing.assert_interval_array_equal(
+    pd.testing.assert_extension_array_equal(
         result,
         pd.arrays.IntervalArray(intervals),
-        exact=False,
     )
 
 

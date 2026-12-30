@@ -80,10 +80,9 @@ def assert_interval_array_equal(interval_array, expected, interval_index):
     if interval_index:
         interval_array = interval_array.values
 
-    pd._testing.assert_interval_array_equal(
+    pd.testing.assert_extension_array_equal(
         interval_array,
         expected,
-        exact=False,
     )
 
 

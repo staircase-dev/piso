@@ -106,6 +106,7 @@ suffixes : list of str or None, default None
     Suffixes to use for overlapping columns.  If used then should be same length as *frames_or_series*.
 sort : bool, default False
     Order result DataFrame lexicographically by the join key. If False, the order of the join key depends on the join type.
+    An outer join is always sorted with pandas 3, and only sorted with pandas 2 if this parameter is True.
 
 Returns
 -------
