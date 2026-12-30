@@ -1,6 +1,6 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.13.17,<0.14"]
+build-backend = "uv_build"
 
 [project]
 name = "piso"
@@ -79,12 +79,9 @@ conflicts = [
     [{ group = "pandas2" }, { group = "pandas30" }, { group = "pandas31" }],
 ]
 
-[tool.hatch.build.targets.wheel]
-packages = ["piso"]
-
-# Without this, any file which git doesn't ignore would be included
-[tool.hatch.build.targets.sdist]
-include = ["/piso"]
+[tool.uv.build-backend]
+# piso uses a flat layout, not src/
+module-root = ""
 
 [tool.isort]
 # make it compatible with black
