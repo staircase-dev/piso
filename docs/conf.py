@@ -88,9 +88,7 @@ master_doc = "index"
 
 
 def linkcode_resolve(domain, info):
-    """
-    Determine the URL on GitHub of the source of a Python object.
-    """
+    """Determine the URL on GitHub of the source of a Python object."""
     if domain != "py":
         return None
 
