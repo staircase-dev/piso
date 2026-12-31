@@ -1,3 +1,5 @@
+:orphan:
+
 .. _user_guide.football_staircase_example:
 
 
