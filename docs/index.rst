@@ -1,7 +1,8 @@
-.. image:: img/piso_social_white.svg
+.. image:: img/piso_social_transparent.svg
    :width: 100%
    :alt: piso logo
    :align: center
+   :class: dark-light
 
 
 .. rst-class:: center
@@ -23,6 +24,14 @@ Pandas Interval Set Operations: methods for set operations, analytics, lookups a
    :width: 300
    :alt: powered_by_staircase
    :align: center
+   :class: only-light
+
+.. image:: img/powered_by_staircase_dark.svg
+   :target: https://www.staircase.dev
+   :width: 300
+   :alt: powered_by_staircase
+   :align: center
+   :class: only-dark
 
 |
 

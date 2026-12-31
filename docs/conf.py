@@ -60,16 +60,13 @@ extensions = [
     "IPython.sphinxext.ipython_directive",
     "IPython.sphinxext.ipython_console_highlighting",
     "sphinx.ext.extlinks",
-    # "sphinx.ext.linkcode",
-    "numpydoc",  # handle NumPy documentation formatted docstrings]
+    "sphinx.ext.linkcode",
+    "numpydoc",  # handle NumPy documentation formatted docstrings
     "nbsphinx",
     "sphinx_design",
 ]
 
 source_suffix = [".rst"]
-
-# Add any paths that contain templates here, relative to this directory.
-templates_path = ["_templates"]
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
@@ -87,14 +84,48 @@ suppress_warnings = [
 
 autosummary_generate = True
 
-# sphinx-panels shouldn't add bootstrap css since the pydata-sphinx-theme
-# already loads it
-# panels_add_bootstrap_css = False
-
-# The name of the Pygments (syntax highlighting) style to use.
-pygments_style = "sphinx"
-
 master_doc = "index"
+
+
+def linkcode_resolve(domain, info):
+    """
+    Determine the URL on GitHub of the source of a Python object.
+    """
+    if domain != "py":
+        return None
+
+    submod = sys.modules.get(info["module"])
+    if submod is None:
+        return None
+
+    obj = submod
+    for part in info["fullname"].split("."):
+        try:
+            obj = getattr(obj, part)
+        except AttributeError:
+            return None
+
+    obj = inspect.unwrap(obj)
+    if isinstance(obj, property):
+        obj = obj.fget
+    try:
+        fn = inspect.getsourcefile(obj)
+        source, lineno = inspect.getsourcelines(obj)
+    except (TypeError, OSError):
+        return None
+    if not fn:
+        return None
+
+    # skip objects which piso gets from other packages, such as pandas
+    package_dir = os.path.dirname(piso.__file__)
+    fn = os.path.relpath(fn, start=package_dir)
+    if fn.startswith(".."):
+        return None
+
+    # Read the Docs builds a particular commit, otherwise link to master
+    ref = os.environ.get("READTHEDOCS_GIT_COMMIT_HASH", "master")
+    linespec = f"#L{lineno}-L{lineno + len(source) - 1}"
+    return f"https://github.com/staircase-dev/piso/blob/{ref}/piso/{fn}{linespec}"
 
 
 intersphinx_mapping = {
@@ -121,17 +152,14 @@ html_theme = "pydata_sphinx_theme"
 
 html_theme_options = {
     "github_url": "https://github.com/staircase-dev/piso",
-    "navbar_end": ["navbar-icon-links"],
-}
-
-html_theme_options["analytics"] = {
-    "google_analytics_id": "UA-65430466-3",
+    "navbar_end": ["theme-switcher", "navbar-icon-links"],
 }
 
 html_show_sourcelink = False
 
 
-html_logo = "img/piso_white.svg"
+# the transparent logos suit both light and dark mode
+html_logo = "img/piso_transparent.svg"
 html_favicon = "img/favicon.ico"
 
 # Add any paths that contain custom static files (such as style sheets) here,
@@ -143,12 +171,8 @@ html_css_files = [
     "custom.css",
 ]
 
+# readers can switch to dark mode, or follow their system settings, with the button in
+# the header
 html_context = {
-    # ...
-    "default_mode": "light"
+    "default_mode": "light",
 }
-
-
-def setup(app):
-    ...
-    # app.add_css_file("custom.css")

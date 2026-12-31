@@ -1,79 +1,25 @@
-html {
-  --pst-color-primary: 92, 92, 92;
-  --pst-color-active-navigation: #e70488;
-  --pst-color-navbar-link: #e70488;
-  --pst-color-navbar-link-active:#e70488;
-  --pst-color-inline-code-links: #e70488;
+/* piso colours for pydata-sphinx-theme.  The theme sets its colour variables on
+   html[data-theme=...], so overrides need the same selectors. */
+
+html[data-theme="light"] {
+  --pst-color-primary: #e70488;
+  --pst-color-primary-highlight: #c4037a;
+  --pst-color-secondary: #150458;
+  --pst-heading-color: #150458;
 }
 
-h1 {
-    --pst-color-heading: #150458;
+/* piso magenta is too dark on a dark background, so dark mode uses a lighter shade, and
+   the theme's default colour for headings */
+html[data-theme="dark"] {
+  --pst-color-primary: #ff5cb8;
+  --pst-color-primary-highlight: #f03ea6;
 }
 
-h2 {
-  --pst-color-heading: #150458;
-}
-
-h3 {
-  --pst-color-heading: #150458;
-}
-
+/* The links in the header are piso magenta, and the current section is in bold. */
 .bd-header ul.navbar-nav > li.nav-item > .nav-link {
-    color: #e70488;
-    --pst-color-primary: #e70488;
+  color: var(--pst-color-primary);
 }
 
 .bd-header ul.navbar-nav > li.nav-item.current > .nav-link {
-    color: #e70488;
-    --pst-color-primary: #e70488;
-    font-weight: 800;
-}
-
-.bd-header ul.navbar-nav > li.nav-item > .nav-link:hover {
-    color: #e70488;
-    --pst-color-primary: #e70488;
-    --pst-color-secondary: #ffffff;
-    text-decoration: none;
-  }
-
-dt:target, span.highlighted {
-    background-color: rgba(255,255,255,1);
-}
-
-.sig {
-	color: rgba(var(--pst-color-primary),1);
-	padding-left: 10px;
-	background-color: rgba(255,255,255,1);
-}
-
-
-nav.bg-light {
-	background-color: rgba(255,255,255,1) !important;
-}
-
-
-.container-xl{max-width: 1400px }
-
-.btn-block {
-	text-align: left;
-	font-weight: 600;
-    color: rgba(var(--pst-color-primary),1);
-    border-color: rgba(var(--pst-color-primary),1);
-}
-
-.btn-block:hover {
-	color:#ffffff;
-	background-color:rgba(var(--pst-color-primary),1);
-	border-color: rgba(var(--pst-color-primary),1);
-}
-
-code {
-	font-size: 95% !important;
-}
-
-
-.prev-next-area a p.prev-next-title {
-    color: rgba(231, 4, 136,1);
-    font-weight: 600;
-    font-size: 1.1em;
+  font-weight: 800;
 }
